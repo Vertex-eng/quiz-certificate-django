@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Home</title>
+  <style>
+    .topbar{background:#222;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;}
+    .topbar .nav button{margin-left:10px;padding:8px 14px;border:none;border-radius:6px;cursor:pointer;}
+    .dashboard{display:none;padding:20px;}
+    .dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+    .dash-card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.1);text-align:center;}body { font-family: Arial, sans-serif; background:#f4f6f8; margin:0;text-decoration: none;display: block; }
+.container { max-width:900px; margin:auto; padding:20px; }
+h1,h2 { text-align:center; }
+.home { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.card { background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); cursor:pointer; }
+.quiz, .result { display:none; }
+.options button { width:100%; padding:10px; margin:8px 0; border-radius:8px; border:1px solid #ccc; cursor:pointer; }
+.correct { background:#c8f7c5; }
+.wrong { background:#f7c5c5; }
+.back { margin-top:20px; padding:10px 20px; border:none; border-radius:8px; background:#333; color:#fff; cursor:pointer; }
+
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">Quiz Dashboard</div>
+  <div class="nav">
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('home')">Quizzes</button>
+    <button onclick="showSection('result')">Results</button>
+  </div>
+</div>
+<div id="dashboard" class="dashboard"> 
+  <h2>Dashboard</h2>
+  <div class="dash-grid">
+    <div class="dash-card">🔎<a href="/verification/" style="text-decoration:none; color:inherit;">Certificate Verification</a></div>
+    <div class="dash-card">📄<a href="/preview/" style="text-decoration:none; color:inherit;">Certificate Preview</a></div>
+    <div class="dash-card">📊<button onclick="showSection('dashboard')" style="background:none;border:none;cursor:pointer;font-size:16px;">Result Summary</button></div>
+  </div>
+</div><div class="container">
+  <h1></h1>  <div id="home" class="home">
+    <div class="card" onclick="startQuiz(0)">
+      <h2>Quiz Type 1</h2>
+      <p>5 Questions - General Knowledge</p>
+    </div>
+    <div class="card" onclick="startQuiz(1)">
+      <h2>Quiz Type 2</h2>
+      <p>5 Questions - Web Basics</p>
+    </div>
+  </div>  <div id="quiz" class="quiz">
+    <h2 id="quizTitle"></h2>
+    <div id="questionBox"></div>
+  </div>  <div id="result" class="result">
+    <h2>Result</h2>
+    <p id="scoreText"></p>
+    <div id="detail"></div>
+    <button class="back" onclick="goHome()">Back to Home</button>
+  </div>
+</div><script>
+const API_BASE = window.location.origin;
+
+const quizzes = [
+  {
+    title: "Quiz Type 1",
+    questions: [
+      { q: "Capital of France?", options:["Berlin","Madrid","Paris","Rome"], answer:2 },
+      { q: "5 + 3 = ?", options:["5","8","10","6"], answer:1 },
+      { q: "Sun rises from?", options:["West","East","North","South"], answer:1 },
+      { q: "Water formula?", options:["H2O","CO2","O2","NaCl"], answer:0 },
+      { q: "Largest planet?", options:["Earth","Mars","Jupiter","Venus"], answer:2 }
+    ]
+  },
+  {
+    title: "Quiz Type 2",
+    questions: [
+      { q: "HTML stands for?", options:["Hyper Text Markup Language","HighText Machine Language","Hyperlinks Text ML","None"], answer:0 },
+      { q: "CSS is used for?", options:["Structure","Styling","Logic","Database"], answer:1 },
+      { q: "JS means?", options:["Java Source","JavaScript","Just Script","None"], answer:1 },
+      { q: "Which is Prime minister of india?", options:["Narendra Modi","Rahul Gandhi","Manmohan Singh","None"], answer:0 },
+      { q: "Localhost IP?", options:["192.168.1.1","127.0.0.1","0.0.0.0","255.255.255.0"], answer:1 }
+    ]
+  }
+];
+
+let currentQuiz = 0;
+let currentQuestion = 0;
+let score = 0;
+let answersLog = [];
+let studentName = "";
+
+function startQuiz(index){
+  // Prompt for student name before starting
+  const name = prompt("Enter your name:");
+  if(!name || name.trim() === "") {
+    alert("Please enter your name to start the quiz");
+    return;
+  }
+  
+  studentName = name.trim();
+  currentQuiz = index;
+  currentQuestion = 0;
+  score = 0;
+  answersLog = [];
+  document.getElementById('home').style.display='none';
+  document.getElementById('result').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  document.getElementById('quizTitle').innerText = quizzes[index].title;
+  showQuestion();
+}
+
+function showQuestion(){
+  const q = quizzes[currentQuiz].questions[currentQuestion];
+  const box = document.getElementById('questionBox');
+  box.innerHTML = `
+    <h3>Q${currentQuestion+1}. ${q.q}</h3>
+    <div class="options">
+      ${q.options.map((opt,i)=>`<button onclick="checkAnswer(${i})">${opt}</button>`).join('')}
+    </div>
+  `;
+}
+
+function checkAnswer(selected){
+  const q = quizzes[currentQuiz].questions[currentQuestion];
+  const isCorrect = selected === q.answer;
+  answersLog.push({question:q.q, selected:q.options[selected], correct:q.options[q.answer], isCorrect});
+  if(isCorrect) score++;
+  currentQuestion++;
+  if(currentQuestion < quizzes[currentQuiz].questions.length){
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult(){
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('result').style.display='block';
+  document.getElementById('scoreText').innerText = `You scored ${score} / ${quizzes[currentQuiz].questions.length}`;
+  const detail = document.getElementById('detail');
+  detail.innerHTML = answersLog.map((a,i)=>`
+    <p><strong>Q${i+1}:</strong> ${a.question}<br>
+    Your Answer: <span class="${a.isCorrect?'correct':'wrong'}">${a.selected}</span><br>
+    Correct Answer: ${a.correct}</p>
+  `).join('');
+  
+  // Submit result to backend
+  submitQuizResult();
+}
+
+function submitQuizResult(){
+  const resultData = {
+    name: studentName,
+    quizTitle: quizzes[currentQuiz].title,
+    score: score,
+    total: quizzes[currentQuiz].questions.length,
+    answers: answersLog
+  };
+
+  fetch(`${API_BASE}/submit_result/`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(resultData)
+  })
+  .then(response => response.json())
+  .then(data => {
+    if(data.status === 'success') {
+      console.log('Result saved with ID:', data.id);
+    } else {
+      console.error('Error saving result:', data);
+    }
+  })
+  .catch(error => console.error('Error:', error));
+}
+
+async function loadDashboard(){
+  try {
+    const [summaryRes, resultsRes] = await Promise.all([
+      fetch(`${API_BASE}/summary/`),
+      fetch(`${API_BASE}/results/`)
+    ]);
+    
+    const summary = await summaryRes.json();
+    const results = await resultsRes.json();
+    
+    // Update dashboard with real data
+    const dashboardHtml = `
+      <h2>Dashboard</h2>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <h3>Total Attempts</h3>
+          <p style="font-size:24px; font-weight:bold;">${summary.total_attempts}</p>
+        </div>
+        <div class="dash-card">
+          <h3>Average Score</h3>
+          <p style="font-size:24px; font-weight:bold;">${summary.average_score.toFixed(2)}</p>
+        </div>
+        <div class="dash-card">
+          🔍 <a href="verification/" style="text-decoration:none; color:inherit;">Certificate Verification</a>
+        </div>
+      </div>
+      <h3 style="margin-top:30px;">Recent Results</h3>
+      <div style="background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        ${results.length > 0 ? results.slice(-5).reverse().map(r => `
+          <div style="padding:10px; border-bottom:1px solid #ddd;">
+            <strong>${r.name}</strong> - ${r.quiz_title}: ${r.score}/${r.total}
+          </div>
+        `).join('') : '<p>No results yet</p>'}
+      </div>
+    `;
+    
+    document.getElementById('dashboard').innerHTML = dashboardHtml;
+  } catch(error) {
+    console.error('Error loading dashboard:', error);
+  }
+}
+
+function goHome(){
+  document.getElementById('home').style.display='grid';
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('result').style.display='none';
+  document.getElementById('dashboard').style.display='none';
+}
+
+function showSection(id){
+  ['dashboard','home','quiz','result'].forEach(sec=>{
+    const el=document.getElementById(sec);
+    if(el) el.style.display='none';
+  });
+  const show=document.getElementById(id);
+  if(show) {
+    show.style.display = id==='home'?'grid':'block';
+    if(id === 'dashboard') {
+      loadDashboard();
+    }
+  }
+}
+</script></body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MSDC Certificate of Achievement</title>
+  <style>
+    body {
+      background: #e0e0e0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .certificate {
+      width: 800px; 
+      height: 550px;
+      background: #fff;
+      padding: 40px;
+      border: 5px solid #c4a484; 
+      outline: 2px solid #c4a484;
+      outline-offset: -15px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      background-image: radial-gradient(#fdfbf0 2px, transparent 2px);
+      background-size: 20px 20px; 
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      width: 70px;
+      height: auto;
+      filter: grayscale(20%);
+    }
+
+    .title {
+      text-align: center;
+      flex: 1;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-family: "Times New Roman", serif;
+      letter-spacing: 2px;
+      font-size: 28px;
+      color: #2c3e50;
+      text-transform: uppercase;
+    }
+
+    .sample {
+      font-size: 14px;
+      color: #95a5a6;
+      margin-top: 5px;
+      font-style: italic;
+    }
+
+    .dept {
+      text-align: center;
+      font-weight: bold;
+      font-size: 20px;
+      color: #b30000; 
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .text {
+      text-align: center;
+      font-size: 18px;
+      color: #555;
+    }
+
+    .name {
+      text-align: center;
+      font-family: "Georgia", serif;
+      font-weight: bold;
+      font-size: 36px;
+      color: #222;
+      margin: 15px 0;
+      border-bottom: 1px solid #ddd;
+      display: inline-block;
+      width: 80%;
+      left: 10%;
+      position: relative;
+    }
+
+    .course {
+      text-align: center;
+      font-weight: 600;
+      font-size: 22px;
+      color: #34495e;
+      margin-top: 20px;
+    }
+
+    .details {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #7f8c8d;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 40px;
+      padding: 0 20px;
+    }
+
+    .seal {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #b30000, #800000);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 12px;
+      text-align: center;
+      border: 2px dashed #fff;
+      box-shadow: 0 0 0 4px #b30000;
+    }
+
+    .signature {
+      text-align: center;
+    }
+
+    .signature p {
+      margin: 5px 0 0 0;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .signature hr {
+      width: 180px;
+      border: 0;
+      border-top: 1px solid #333;
+    }
+
+    .photo {
+      width: 80px;
+      height: 100px;
+      border: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      background: #fafafa;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="certificate">
+    <div class="header">
+      <div class="photo">Student Photo</div>
+      <div class="title">
+        <h1>Certificate of Achievement</h1>
+        <p class="sample">Verification ID: MSDC-2026-001</p>
+      </div>
+      <img src="data:image/jpeg;base64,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" alt="MSDC Logo" class="logo">
+    </div>
+
+    <div class="dept">Manipal Skill Development Center</div>
+    
+    <div class="text">This is to certify that</div>
+    <div id="certName" class="name">vitthu</div>
+    
+    <div class="course">Full Stack Development (1-Month Intenship)</div>
+    
+    <div class="details">Completed with Excellence at MIT Campus</div>
+    <div style="text-align:center; margin-top:10px; font-weight: bold;">Date: February 12, 2026</div>
+
+    <div class="footer">
+      <div class="seal">OFFICIAL<br>MSDC<br>SEAL</div>
+      
+      <div class="signature">
+        <hr>
+        <p>Program Coordinator</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      try{
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('name');
+        if(name){
+          const el = document.getElementById('certName');
+          if(el) el.textContent = decodeURIComponent(name);
+        }
+      }catch(e){/* ignore */}
+    })();
+  </script>
+
+</body>
+</html>
